@@ -1,0 +1,297 @@
+@import "tailwindcss";
+
+/* ==========================================
+   STOCKLY DESIGN SYSTEM — Figma-matched
+   ========================================== */
+
+@theme {
+  /* Primary Purple */
+  --color-primary: #4B3F72;
+  --color-primary-light: #7B6FA6;
+  --color-primary-dark: #362D54;
+  --color-primary-50: #F0EDF7;
+  --color-primary-100: #E0DAF0;
+  --color-primary-200: #C1B5E0;
+  --color-primary-300: #9F8FCC;
+  --color-primary-400: #7B6FA6;
+  --color-primary-500: #4B3F72;
+  --color-primary-600: #3D3360;
+  --color-primary-700: #2F274E;
+
+  /* Surface/Background Lavender */
+  --color-surface: #EDE9F7;
+  --color-surface-dark: #D1C9F0;
+  --color-surface-light: #F5F3FA;
+  --color-surface-card: #F0EDF7;
+
+  /* Semantic Colors */
+  --color-success: #22C55E;
+  --color-success-light: #DCFCE7;
+  --color-success-dark: #16A34A;
+  --color-warning: #F59E0B;
+  --color-warning-light: #FEF3C7;
+  --color-warning-dark: #D97706;
+  --color-danger: #EF4444;
+  --color-danger-light: #FEE2E2;
+  --color-danger-dark: #DC2626;
+  --color-info: #3B82F6;
+  --color-info-light: #DBEAFE;
+
+  /* Text Colors */
+  --color-text-primary: #1A1A2E;
+  --color-text-secondary: #6B7280;
+  --color-text-light: #9CA3AF;
+
+  /* Background */
+  --color-bg-page: #F5F3FA;
+  --color-bg-sidebar: #FFFFFF;
+  --color-bg-card: #FFFFFF;
+
+  /* Table Header */
+  --color-table-header: #7B6FA6;
+
+  /* Font */
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* ==========================================
+   BASE STYLES
+   ========================================== */
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-bg-page);
+    color: var(--color-text-primary);
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  input, select, textarea, button {
+    font-family: inherit;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #C1B5E0;
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #9F8FCC;
+  }
+}
+
+/* ==========================================
+   COMPONENT UTILITIES
+   ========================================== */
+
+/* Stat Card styles matching Figma */
+.stat-card {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  border: 1px solid #E5E0F0;
+  transition: box-shadow 0.2s ease;
+}
+.stat-card:hover {
+  box-shadow: 0 4px 12px rgba(75, 63, 114, 0.1);
+}
+
+/* Table Header matching Figma purple bar */
+.table-header {
+  background: linear-gradient(135deg, #7B6FA6, #6B5F96);
+  color: white;
+  border-radius: 8px 8px 0 0;
+}
+
+/* Status badges */
+.badge-success { background: #DCFCE7; color: #16A34A; }
+.badge-warning { background: #FEF3C7; color: #D97706; }
+.badge-danger { background: #FEE2E2; color: #DC2626; }
+.badge-info { background: #DBEAFE; color: #2563EB; }
+.badge-purple { background: #F0EDF7; color: #4B3F72; }
+
+/* Sidebar nav item */
+.nav-item {
+  padding: 8px 16px;
+  border-radius: 8px;
+  color: #6B7280;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+}
+.nav-item:hover {
+  background: #F0EDF7;
+  color: #4B3F72;
+}
+.nav-item.active {
+  background: #E0DAF0;
+  color: #4B3F72;
+  font-weight: 600;
+}
+
+/* Input fields matching Figma */
+.input-field {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid #E5E0F0;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #1A1A2E;
+  background: white;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  outline: none;
+}
+.input-field:focus {
+  border-color: #7B6FA6;
+  box-shadow: 0 0 0 3px rgba(123, 111, 166, 0.1);
+}
+.input-field::placeholder {
+  color: #9CA3AF;
+}
+
+/* Button primary */
+.btn-primary {
+  background: #4B3F72;
+  color: white;
+  padding: 12px 24px;
+  border-radius: 8px;
+  border: none;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.1s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.btn-primary:hover {
+  background: #362D54;
+}
+.btn-primary:active {
+  transform: scale(0.98);
+}
+
+.btn-outline {
+  background: white;
+  color: #4B3F72;
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: 1px solid #E5E0F0;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.btn-outline:hover {
+  background: #F0EDF7;
+  border-color: #7B6FA6;
+}
+
+/* Stock bar */
+.stock-bar {
+  height: 6px;
+  border-radius: 3px;
+  background: #E5E0F0;
+  overflow: hidden;
+}
+.stock-bar-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.3s ease;
+}
+
+/* Modal overlay */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  animation: fadeIn 0.2s ease;
+}
+
+/* Drawer */
+.drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  height: 100vh;
+  background: white;
+  box-shadow: -4px 0 20px rgba(0,0,0,0.1);
+  z-index: 50;
+  animation: slideIn 0.3s ease;
+  overflow-y: auto;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideIn {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* Pagination */
+.pagination-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid #E5E0F0;
+  background: white;
+  color: #6B7280;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 14px;
+}
+.pagination-btn:hover {
+  background: #F0EDF7;
+  color: #4B3F72;
+}
+.pagination-btn.active {
+  background: #4B3F72;
+  color: white;
+  border-color: #4B3F72;
+}
+
+/* Footer */
+.footer-text {
+  text-align: center;
+  color: #9CA3AF;
+  font-size: 12px;
+  padding: 16px;
+}
+.footer-text .heart {
+  color: #E91E63;
+}
